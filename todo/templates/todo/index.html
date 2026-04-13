@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+    <title>Todo App</title>
+
+    <style>
+      body {
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Daftar Task</h1>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <div>
+        <a href="{% url 'todo:create' %}" class="btn btn-success">Tambah Baru</a>
+      </div>
+
+      <br>
+
+      <table class="table table-bordered table-striped">
+          <thead>
+              <tr>
+                  <th width="5%">ID</th>
+                  <th width="20%">Judul</th>
+                  <th width="45%">Deskripsi</th>
+                  <th width="5%">Status</th>
+                  <th width="20%">Aksi</th>
+              </tr>
+          </thead>
+          <tbody>
+            <!-- daftar task-->
+            {% if tasks %}
+              {% for task in tasks %}
+              <tr>
+                  <td>{{ task.id }}</td>
+                  <td>{{ task.title }}</td>
+                  <td>{{ task.description }}</td>
+                  <td>{{ task.status }}</td>
+                  <td>
+                      <a href="{% url 'todo:detail' task.id %}" class="btn btn-warning btn-sm">detail</a>
+                      <a href="{% url 'todo:update' task.id %}" class="btn btn-primary btn-sm">ubah</a>
+                      <a href="{% url 'todo:delete' task.id %}" onclick="return confirm('Apakah yakin akan menghapus task ini?');" class="btn btn-danger btn-sm">hapus</a>
+                  </td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr>
+                <td colspan="5">Data tidak ditemukan.</td>
+              </tr>
+            {% endif %}
+          </tbody>
+      </table>
+  </div>
+ 
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+  </body>
+</html>

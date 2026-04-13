@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+    <title>Task Form</title>
+
+    <style>
+      body {
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Task Form</h2>
+
+      <div>
+          <a href="{% url 'todo:index' %}" class="btn btn-success btn-sm">Back to List</a>
+      </div>
+
+      <br>
+
+      <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="{{ form.title.id_for_label }}">Judul</label>
+            <input type="text" name="{{ form.title.name }}" 
+                   class="form-control {% if form.title.errors %}is-invalid{% elif form.is_bound %}is-valid{% endif %}" 
+                   id="{{ form.title.id_for_label }}" 
+                   value="{{ form.title.value|default_if_none:'' }}">
+            {% for error in form.title.errors %}
+                <div class="invalid-feedback">
+                    {{ error }}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            <label for="{{ form.description.id_for_label }}">Deskripsi</label>
+            <textarea name="{{ form.description.name }}" 
+                      class="form-control {% if form.description.errors %}is-invalid{% elif form.is_bound %}is-valid{% endif %}" 
+                      id="{{ form.description.id_for_label }}" rows="3">{{ form.description.value|default_if_none:'' }}</textarea>
+            {% for error in form.description.errors %}
+                <div class="invalid-feedback">
+                    {{ error }}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            <label for="{{ form.status.id_for_label }}">Status</label>
+            <select name="{{ form.status.name }}" class="form-control {% if form.status.errors %}is-invalid{% elif form.is_bound %}is-valid{% endif %}" id="{{ form.status.id_for_label }}">
+                {% for choice_value, choice_label in form.status.field.choices %}
+                    <option value="{{ choice_value }}" {% if form.status.value == choice_value %}selected{% endif %}>{{ choice_label }}</option>
+                {% endfor %}
+            </select>
+            {% for error in form.status.errors %}
+                <div class="invalid-feedback">
+                    {{ error }}
+                </div>
+            {% endfor %}
+        </div>
+        
+        <br>
+        <button type="submit" class="btn btn-primary btn-sm">Submit</button>
+      </form>
+    </div>
+  </body>
+</html>
